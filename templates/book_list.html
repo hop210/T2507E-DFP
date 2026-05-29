@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}All Books{% endblock %}
+{% block content %}
+    <h2>All Books</h2>
+    <h4>Total number of books: {{ total_books }}</h4>
+    <hr>
+    <ul>
+        {% for book in books %}
+            <li>{{ book.title }} - Author: {{ book.author }} - Price: ${{ book.price }}</li>
+        {% empty %}
+            <li>No books available.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
